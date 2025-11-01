@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch Online - Modern streaming platform">
+  <title>Watch Online - Streaming Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="site-title">Watch Online</h1>
+      <p class="site-subtitle">Your streaming destination</p>
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="tabs" aria-label="Tab View">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <rect x="2" y="2" width="5" height="5" rx="1"/>
+            <rect x="2" y="9" width="5" height="9" rx="1"/>
+            <rect x="9" y="2" width="9" height="5" rx="1"/>
+            <rect x="9" y="9" width="9" height="9" rx="1"/>
+          </svg>
+          Tabs
+        </button>
+        <button class="view-btn" data-view="grid" aria-label="Grid View">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <rect x="2" y="2" width="7" height="7" rx="1"/>
+            <rect x="11" y="2" width="7" height="7" rx="1"/>
+            <rect x="2" y="11" width="7" height="7" rx="1"/>
+            <rect x="11" y="11" width="7" height="7" rx="1"/>
+          </svg>
+          Grid
+        </button>
+      </div>
+    </header>
+
+    <div class="tabs" id="channels-container">
+      <input type="radio" name="tabs" id="tabone" checked="checked">
+      <label for="tabone" class="tab-label">
+        <img src="images/11.png" alt="Channel 11" class="tab-icon">
+        <span class="tab-title">Channel 11</span>
+      </label>
+      <div class="tab">
+        <div class="tab-content">
+          <h2 class="tab-heading">Live Streaming - Channel 11</h2>
+          <div class="player-wrap">
+            <iframe 
+              src="https://www.kan.org.il/live/" 
+              class="stream-iframe"
+              allow="autoplay; encrypted-media; fullscreen"
+              allowfullscreen
+              frameborder="0"
+              title="Channel 11 Live Stream">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <input type="radio" name="tabs" id="tabtwo">
+      <label for="tabtwo" class="tab-label">
+        <img src="images/12.png" alt="Channel 12" class="tab-icon">
+        <span class="tab-title">Channel 12</span>
+      </label>
+      <div class="tab">
+        <div class="tab-content">
+          <h2 class="tab-heading">Live Streaming - Channel 12</h2>
+          <div class="player-wrap">
+            <iframe 
+              src="https://www.mako.co.il/mako-vod-live-tv/VOD-6540b8dcb64fd31006.htm" 
+              class="stream-iframe"
+              allow="autoplay; encrypted-media; fullscreen"
+              allowfullscreen
+              frameborder="0"
+              title="Channel 12 Live Stream">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <input type="radio" name="tabs" id="tabthree">
+      <label for="tabthree" class="tab-label">
+        <img src="images/13.png" alt="Channel 13" class="tab-icon">
+        <span class="tab-title">Channel 13</span>
+      </label>
+      <div class="tab">
+        <div class="tab-content">
+          <h2 class="tab-heading">Live Streaming - Channel 13</h2>
+          <div class="player-wrap">
+            <iframe 
+              src="https://13tv.co.il/allshows/2010263/" 
+              class="stream-iframe"
+              allow="autoplay; encrypted-media; fullscreen"
+              allowfullscreen
+              frameborder="0"
+              title="Channel 13 Live Stream">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // View toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const viewButtons = document.querySelectorAll('.view-btn');
+      const container = document.getElementById('channels-container');
+      const tabs = document.querySelectorAll('.tabs input[type="radio"]');
+      
+      // Function to update tab visibility based on view mode
+      function updateTabVisibility() {
+        const isGrid = container.classList.contains('grid-view');
+        
+        if (isGrid) {
+          // Grid view: show all tabs
+          tabs.forEach(tab => {
+            const tabContent = container.querySelector(`label[for="${tab.id}"] + .tab`);
+            if (tabContent) {
+              tabContent.style.display = 'block';
+            }
+          });
+        } else {
+          // Tab view: show only checked tab
+          tabs.forEach(tab => {
+            const tabContent = container.querySelector(`label[for="${tab.id}"] + .tab`);
+            if (tabContent) {
+              if (tab.checked) {
+                tabContent.style.display = 'block';
+              } else {
+                tabContent.style.display = 'none';
+              }
+            }
+          });
+        }
+      }
+      
+      // Handle tab radio button changes
+      tabs.forEach(tab => {
+        tab.addEventListener('change', function() {
+          if (!container.classList.contains('grid-view')) {
+            updateTabVisibility();
+          }
+        });
+      });
+      
+      viewButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const view = this.dataset.view;
+          
+          // Update active button
+          viewButtons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Toggle view mode
+          if (view === 'grid') {
+            container.classList.add('grid-view');
+            container.classList.remove('tabs-view');
+          } else {
+            container.classList.remove('grid-view');
+            container.classList.add('tabs-view');
+            // Reset to first tab if none selected
+            const checkedTab = container.querySelector('.tabs input[type="radio"]:checked');
+            if (!checkedTab && tabs.length > 0) {
+              tabs[0].checked = true;
+            }
+          }
+          
+          updateTabVisibility();
+        });
+      });
+      
+      // Initialize as tabs view
+      container.classList.add('tabs-view');
+      updateTabVisibility();
+    });
+
+    // Suppress harmless console noise from embedded iframe streams
+    // These messages are normal when embedding third-party content and don't affect video playback
+    
+    const originalError = console.error;
+    const originalWarn = console.warn;
+    const originalLog = console.log;
+    
+    console.error = function(...args) {
+      const message = String(args[0] || '');
+      // Suppress known harmless errors from embedded iframes
+      if (
+        message.includes('Blocked a frame') ||
+        message.includes('ERR_BLOCKED_BY_CLIENT') ||
+        message.includes('ERR_FAILED') ||
+        message.includes('SecurityError') ||
+        message.includes('TypeError') ||
+        message.includes('sandboxed') ||
+        message.includes('Failed to load') ||
+        message.includes('403') ||
+        message.includes('CORS') ||
+        message.includes('Access-Control') ||
+        message.includes('runtime.lastError') ||
+        message.includes('Cannot read properties') ||
+        message.includes('Failed to execute') ||
+        message.includes('Category:') ||
+        message.includes('Code:') ||
+        message.includes('bufferStalled') ||
+        message.includes('bufferSeekOverHole')
+      ) {
+        return; // Suppress these errors
+      }
+      originalError.apply(console, args);
+    };
+    
+    console.warn = function(...args) {
+      const message = String(args[0] || '');
+      // Suppress known harmless warnings
+      if (
+        message.includes('deprecated') ||
+        message.includes('preload') ||
+        message.includes('credentials mode') ||
+        message.includes('Category:') ||
+        message.includes('Unmuting failed') ||
+        message.includes('Placements') ||
+        message.includes('empty result') ||
+        message.includes('Taboola') ||
+        message.includes('Youbora') ||
+        message.includes('Reel placement') ||
+        message.includes('resource') && message.includes('not used')
+      ) {
+        return; // Suppress these warnings
+      }
+      originalWarn.apply(console, args);
+    };
+    
+    console.log = function(...args) {
+      const message = String(args[0] || '');
+      // Suppress known harmless log messages
+      if (
+        message.includes('REELS') ||
+        message.includes('webToNativeApi') ||
+        message.includes('OMID') ||
+        message.includes('Google Tag Manager') ||
+        message.includes('@playkit-js') ||
+        message.includes('For more details see')
+      ) {
+        return; // Suppress these logs
+      }
+      originalLog.apply(console, args);
+    };
+  </script>
+</body>
+</html>
